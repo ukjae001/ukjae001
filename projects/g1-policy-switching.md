@@ -37,7 +37,7 @@ My hypothesis was that landing the foot closer to its target would help the robo
 | Question | Observation |
 | :--- | :--- |
 | Can inference fit within a 20 ms control cycle? | On the Jetson, the SONIC planner ran asynchronously on the GPU. The SONIC encoder, decoder and SuperMimic ran on the CPU in ONNX Runtime. A 100-run CPU check of the SuperMimic jumping-jack policy averaged **2.32 ms** per inference. Across three short timing tests, about 44 s in total, **0 of 2,199 control ticks** missed the deadline. These used prepared inputs with motor commands disabled, so they check computing time and not balance. |
-| What ran on hardware? | On a gantry-supported G1, the system entered the Supersonic dance from SONIC, played it for about 40 s and returned to SONIC. The ankles were unstable while the body was low, which led to the landing study above. At the Humanoid AI Center opening ceremony, I demonstrated other motions, made by retargeting human movement to the G1. Supersonic was not part of that show. |
+| What ran on hardware? | On a gantry-supported G1, the system entered the Supersonic dance from SONIC, played it for about 40 s and returned to SONIC. The ankles were unstable while the body was low, which led to the landing study above. |
 
 ### Why did the robot keep falling in MuJoCo?
 
@@ -143,7 +143,7 @@ SONIC, BeyondMimic, SuperMimic은 기존 연구입니다. 모션 플레이어 �
 | 검증 질문 | 관찰 결과 |
 | :--- | :--- |
 | 제어 주기 20 ms를 지킬 수 있을까? | Jetson GPU에서 SONIC 플래너를 비동기로 실행하고 CPU에서 인코더·디코더와 SuperMimic을 실행했습니다. 점핑잭 정책의 CPU 추론 100회 평균은 **2.32 ms**였습니다. 별도의 짧은 시험 세 가지(합계 약 44초)에서 **2,199회 모두** 제어 주기를 지켰습니다. 모터 명령을 끄고 준비된 입력으로 계산 시간만 확인한 시험이며, 균형을 검증한 것은 아닙니다. |
-| 실물 G1에서 확인한 동작은? | 갠트리로 지지한 G1이 SONIC에서 Supersonic 안무로 진입해 약 40초 동안 재생한 뒤 SONIC으로 복귀했습니다. 몸을 낮춘 구간에서는 발목이 불안정했고, 이 관찰이 위의 착지 실험으로 이어졌습니다. 휴머노이드 AI 센터 개소식에서는 Supersonic 대신, 사람의 동작을 G1에 맞게 변환(리타게팅)한 다른 동작들을 시연했습니다. |
+| 실물 G1에서 확인한 동작은? | 갠트리로 지지한 G1이 SONIC에서 Supersonic 안무로 진입해 약 40초 동안 재생한 뒤 SONIC으로 복귀했습니다. 몸을 낮춘 구간에서는 발목이 불안정했고, 이 관찰이 위의 착지 실험으로 이어졌습니다. |
 
 ### 왜 MuJoCo에서 계속 넘어졌을까?
 
