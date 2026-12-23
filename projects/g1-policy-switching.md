@@ -18,7 +18,7 @@ Our team started with NVIDIA’s SONIC as the general tracker. In simulation it 
 - **Simulation timing.** I found why the robot kept falling in the MuJoCo simulator and fixed four causes of delay.
 - **Evaluation.** After watching the real robot’s ankles give way as it lowered its body, I proposed scoring foot placement and balance recovery separately.
 
-SONIC, BeyondMimic and SuperMimic are existing methods. The motion player as a whole was a team effort within SHAPE. Code: [G1 Sim2Real](https://github.com/ukjae001/g1_sim2real)
+SONIC, BeyondMimic and SuperMimic are existing methods. The motion player as a whole was a team effort within SHAPE. Its code is not public. [G1 Sim2Real](https://github.com/ukjae001/g1_sim2real) is my earlier public workspace for testing single-motion policies in MuJoCo and deploying them through a C++ controller.
 
 ### Does a more accurate step mean better balance?
 
@@ -122,7 +122,7 @@ The second request is ignored. The completion event returns control to SONIC, wh
 - **시뮬레이션 시간 문제 해결** — 시뮬레이터 MuJoCo에서 로봇이 계속 넘어지는 원인을 찾고 지연 원인 네 가지를 고쳤습니다.
 - **평가 방법 제안** — 실물 로봇이 몸을 낮출 때 발목이 무너지는 것을 보고, 발 위치의 정확도와 균형 회복을 따로 평가하자고 제안했습니다.
 
-SONIC, BeyondMimic, SuperMimic은 기존 연구입니다. 모션 플레이어 전체는 SHAPE 팀이 함께 만들었습니다. 코드: [G1 Sim2Real](https://github.com/ukjae001/g1_sim2real)
+SONIC, BeyondMimic, SuperMimic은 기존 연구입니다. 모션 플레이어 전체는 SHAPE 팀이 함께 만들었습니다. 이 코드는 공개돼 있지 않습니다. [G1 Sim2Real](https://github.com/ukjae001/g1_sim2real)은 동작 전용 정책을 MuJoCo에서 시험하고 C++ 제어기로 배포하던 이전 공개 작업입니다.
 
 ### 발을 정확히 디디면 균형도 좋아질까?
 

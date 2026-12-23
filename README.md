@@ -12,7 +12,7 @@ One learned policy can follow many motions, but the hardest ones need a policy o
 
 <strong>Early result:</strong> in simulation with one training seed, a 57% smaller foot-placement error did not improve balance.
 
-<sub><a href="https://github.com/ukjae001/g1_sim2real">G1 Sim2Real</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md">Experiments &amp; my role</a></sub>
+<sub><a href="https://github.com/ukjae001/g1_sim2real">Earlier sim-to-real workspace</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md">Experiments &amp; my role</a></sub>
 
 <br clear="all">
 
