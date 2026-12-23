@@ -42,7 +42,7 @@
 
 ### <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어">SHAPE 강화학습 교육 · SO-101 로봇팔</a>
 
-<a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.gif" align="left" width="32%" alt="목표점 8개 추종 · 2배속"></a>
+<a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.webp" align="left" width="32%" alt="목표점 8개 추종 · 2배속"></a>
 
 휴머노이드 로봇 동아리 SHAPE의 신입 부원을 위해 <strong>강화학습 교재</strong>를 작성했습니다. 학생들은 시뮬레이션에서 로봇팔을 학습시키고 정책을 내보낸 뒤, 실물에서 목표를 놓치는 이유를 찾아봅니다.
 

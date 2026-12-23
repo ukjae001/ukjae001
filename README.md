@@ -42,7 +42,7 @@ The robot had to find and pick up small parts. I merged separate part detectors 
 
 ### <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">Teaching reinforcement learning · SO-101 arm</a>
 
-<a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.gif" align="left" width="32%" alt="Eight targets · 2× speed"></a>
+<a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.webp" align="left" width="32%" alt="Eight targets · 2× speed"></a>
 
 I wrote <strong>reinforcement learning lessons</strong> for new members of SHAPE, our student humanoid robotics club. Students train a robot arm in simulation, export the policy and learn why it can still miss on a real arm.
 
