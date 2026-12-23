@@ -24,10 +24,10 @@ iPhone의 ARKit 좌표를 로봇 손목 목표점으로 변환하고 관절 한�
 <sub><a href="https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final">인식 코드</a> · <a href="https://github.com/sesepark/ai-worker-humanoid-challenge">팀 미션과 현장 사진</a></sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어"><img src="https://raw.githubusercontent.com/shan1343/shape-so101-robot-learning-course/main/images/reach-8-goals.gif" width="260" alt="수업용 시뮬레이션 · @shan1343"></a><br><sub>수업용 시뮬레이션 · @shan1343</sub></td>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.gif" width="260" alt="목표점 8개 추종 · 2배속"></a><br><sub>목표점 8개 추종 · 2배속</sub></td>
 <td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어">SO-101 · SHAPE 강화학습 교육</a></strong><br>
-준회원 실습 환경을 구축하고 <strong>로봇팔 강화학습 교재</strong>를 작성했습니다. PPO로 목표점에 도달하는 정책을 학습한 뒤 물리 조건을 바꿔 성능을 확인하도록 실습을 설계했습니다.<br>
-<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어">실습 설계</a> · <a href="https://github.com/shan1343/shape-so101-robot-learning-course">SHAPE 교과 과정과 시연</a></sub></td>
+준회원용 <strong>SO-101 강화학습 교재</strong>를 작성하고 LeRobot 배포 코드와 시뮬레이션 영상을 제작했습니다. Isaac Lab에서 PPO로 학습한 정책을 ONNX로 내보내고 관절값을 정책 입력으로 변환했습니다.<br>
+<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어">실습 설계</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101/bridge.py">LeRobot 코드</a></sub></td>
 </tr>
 </table>
 

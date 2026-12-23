@@ -24,10 +24,10 @@ For a parts-sorting mission, I combined part-specific YOLO detectors into <stron
 <sub><a href="https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final">Perception code</a> · <a href="https://github.com/sesepark/ai-worker-humanoid-challenge">Team mission &amp; photos</a></sub></td>
 </tr>
 <tr>
-<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md"><img src="https://raw.githubusercontent.com/shan1343/shape-so101-robot-learning-course/main/images/reach-8-goals.gif" width="260" alt="Course simulation · @shan1343"></a><br><sub>Course simulation · @shan1343</sub></td>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/so101-reach.gif" width="260" alt="Eight targets · 2× speed"></a><br><sub>Eight targets · 2× speed</sub></td>
 <td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">SO-101 · Teaching robot learning</a></strong><br>
-I set up the robot arm lab and wrote the <strong>reinforcement learning exercises</strong>. Students train a reaching policy with PPO, then change the simulated physics to test how well it generalizes.<br>
-<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">Lab notes</a> · <a href="https://github.com/shan1343/shape-so101-robot-learning-course">SHAPE course &amp; demo</a></sub></td>
+I wrote the <strong>SO-101 reinforcement learning lessons</strong>, implemented the LeRobot interface for a PPO policy trained in Isaac Lab and recorded the simulation demo.<br>
+<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">Lab notes</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101/bridge.py">LeRobot code</a></sub></td>
 </tr>
 </table>
 
