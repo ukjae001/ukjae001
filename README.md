@@ -36,6 +36,6 @@ I wrote the <strong>SO-101 reinforcement learning lessons</strong>, implemented 
 **[Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body](https://github.com/sesepark/smartphone-g1-teleop/blob/main/paper/KRoC2027_handheld_smartphone_G1_teleoperation.pdf)**  
 Sanghyun An, **Jae Wook Kang**, Sehwan Park · Submitted to KRoC 2027
 
-**G1 control loop.** I split planning and tracking across the Jetson GPU and CPU. With motor commands disabled, all **2,199 control cycles** met the **20 ms** deadline across three tests.
+**G1 control loop.** I split planning and tracking across the Jetson GPU and CPU. With motor commands disabled, all **2,199 control cycles** met the **20 ms** deadline across three tests. When the robot kept falling in MuJoCo, I traced it to a lagging physics clock and [restored the loop to 200 Hz](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#why-did-the-robot-fall-only-in-simulation).
 
 How can a robot detect slip when its fingers block the camera’s view? I’m interested in combining RGB-D vision with tactile and thermal sensing for precise manipulation, and in stretchable electronics for sensing and displays.

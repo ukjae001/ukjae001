@@ -36,6 +36,6 @@ iPhone의 ARKit 좌표를 로봇 손목 목표점으로 변환하고 관절 한�
 **[Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body](https://github.com/sesepark/smartphone-g1-teleop/blob/main/paper/KRoC2027_handheld_smartphone_G1_teleoperation.pdf)**  
 Sanghyun An, **Jae Wook Kang**, Sehwan Park · KRoC 2027 투고
 
-**G1 온보드 추론 실험**에서 Jetson의 GPU에 동작 계획을, CPU에 동작 추종을 배치했습니다. 모터 명령을 끄고 세 차례 측정한 결과 **2,199회 모두 20 ms 이내**에 계산을 마쳤습니다.
+**G1 온보드 추론 실험**에서 Jetson의 GPU에 동작 계획을, CPU에 동작 추종을 배치했습니다. 모터 명령을 끄고 세 차례 측정한 결과 **2,199회 모두 20 ms 이내**에 계산을 마쳤습니다. MuJoCo에서 로봇이 계속 넘어지던 문제는 물리 시간이 밀리는 것이 원인임을 찾아 [물리 루프를 200 Hz로 맞췄습니다](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#왜-시뮬레이션에서만-넘어졌을까).
 
 로봇 손가락이 카메라 시야를 가릴 때 물체가 미끄러지기 시작하는 순간을 어떻게 감지할 수 있을까요? RGB-D 비전과 촉각·온도 센서를 결합한 정밀 조작, 센서와 디스플레이를 위한 신축성 전자소자에 관심이 있습니다.
