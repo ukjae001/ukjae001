@@ -18,13 +18,15 @@ Isaac Lab에서 **SuperMimic** 정책을 추가 학습하고 29자유도 실물 
 
 [MuJoCo·Docker 실행 환경](https://github.com/ukjae001/g1_sim2real)
 
-## G1 Airpots · 스마트폰과 AirPods를 활용한 모션 캡처
+## G1 AirPods · 스마트폰과 AirPods를 활용한 모션 캡처
 
 소수의 관성 센서로 사람의 팔 움직임을 어디까지 복원할 수 있을까요? 팀에서 스마트폰과 AirPods를 입력 장치로 활용하는 방법을 탐구했습니다. 저는 스마트폰 움직임을 로봇의 손목 목표 위치로 변환하고, 팔이 관절 한계에 도달하면 속도를 제한하면서 벗어나도록 역기구학 코드를 개선했습니다.
 
 **스마트폰 3대**를 사용한 팀 실험에서는 IMUCoCo의 자세 추정 결과를 SONIC에 연결해 낙상 방지 장치로 지지한 실물 G1의 양팔을 실시간으로 제어했습니다. 약 **2분 50초** 동안 연속으로 동작을 추종했습니다. 손의 방향만으로 팔꿈치 위치를 추정할 때 생기는 모호성과 입력이 끊길 때의 동작을 개선하고 있습니다.
 
 **KRoC 2027 논문 투고 완료**
+
+[팀 논문 및 실험 로그](https://github.com/sesepark/smartphone-g1-teleop) · [실험 리플레이](https://sesepark.github.io/smartphone-g1-teleop/)
 
 ## 로봇 인식과 교육
 

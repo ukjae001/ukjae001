@@ -18,13 +18,15 @@ I fine-tuned **SuperMimic** in Isaac Lab, deployed it on a physical 29-DoF G1, a
 
 [MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real)
 
-## G1 Airpots · Smartphone and AirPods motion capture
+## G1 AirPods · Smartphone and AirPods motion capture
 
 How much of a person’s arm motion can we reconstruct from a few inertial sensors? Our team explored phone and AirPods inputs. I mapped phone motion to wrist targets and improved the inverse kinematics solver so the arm could move away from joint limits at a controlled speed.
 
 In a **three-phone trial**, our team used IMUCoCo pose estimates and SONIC to control both arms of a supported G1 in real time. Continuous tracking lasted about **2 minutes 50 seconds**. We’re working on elbow ambiguity and tracking interruptions during gaps in the input stream.
 
 **Manuscript submitted to KRoC 2027.**
+
+[Team paper and experiment logs](https://github.com/sesepark/smartphone-g1-teleop) · [Trial replay](https://sesepark.github.io/smartphone-g1-teleop/)
 
 ## Perception and robotics education
 
