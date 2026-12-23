@@ -2,6 +2,10 @@
 
 [Profile](../README.md) · [한국어](#한국어) · [Team paper and logs](https://github.com/sesepark/smartphone-g1-teleop) · [Trial replay](https://sesepark.github.io/smartphone-g1-teleop/)
 
+![SONIC dual-arm prototype](../assets/g1-teleop-masked.webp)
+
+*SONIC prototype. The three-phone experiment has a separate [trial replay](https://sesepark.github.io/smartphone-g1-teleop/).*
+
 ### What I worked on
 
 Our team explored phones and AirPods as wearable motion inputs. In a single-arm prototype, I mapped ARKit position estimates to wrist targets. I also modified the inverse kinematics solver to limit joint speed as the arm moves away from a joint limit.

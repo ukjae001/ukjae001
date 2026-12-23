@@ -2,6 +2,10 @@
 
 [Profile](../README.md) · [한국어](#한국어) · [Team repository](https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final)
 
+[Team mission and competition photos](https://github.com/sesepark/ai-worker-humanoid-challenge)
+
+![Competition floor, from the AI Worker team repository](https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg)
+
 ### What changes when the grasp candidate changes?
 
 Suppose the wrist camera sees two parts in one frame. Each part occupies different pixels, but the geometry relating those pixels to the depth image is the same. I changed the ROS 2 grasp planner so it can reuse that geometry when evaluating the next candidate.
