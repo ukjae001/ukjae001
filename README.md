@@ -16,7 +16,7 @@ I fine-tuned **SuperMimic** in Isaac Lab, deployed it on a physical 29-DoF G1, a
 - **Wireless operation.** I ran inference on the G1’s Jetson using ONNX Runtime. The kinematic planner ran on the GPU while the CPU handled the SONIC encoder and decoder and the SuperMimic policy.
 - **Timing.** SuperMimic inference averaged **2.32 ms** on the Jetson. In a separate concurrent inference check before motor activation, all **2,199 cycles** met the 20 ms deadline.
 
-[MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real) · [C++ sequence controller](https://github.com/ukjae001/controller)
+[MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real)
 
 ## G1 Airpots · Smartphone and AirPods motion capture
 
