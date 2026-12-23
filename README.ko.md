@@ -20,7 +20,7 @@
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#한국어"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp" align="left" width="32%" alt="SONIC 양팔 원격조작 프로토타입"></a>
 
-모션캡처 슈트 대신 스마트폰으로 어디까지 조작할 수 있을까요? 한쪽 팔 시제품에서 iPhone의 위치를 로봇 손목의 목표로 바꾸고, 팔이 관절 한계에 걸려 멈추는 문제를 고쳤습니다. 이 수정은 팀이 <strong>스마트폰 세 대</strong>로 갠트리로 지지한 G1의 양팔을 조작한 시험에도 적용됐습니다.
+모션캡처 슈트 대신 스마트폰으로 어디까지 조작할 수 있을까요? 한쪽 팔 시제품에서 iPhone의 위치를 로봇 손목의 목표로 바꾸고, 팔이 관절 한계에 걸려 멈추는 문제를 고쳤습니다. 갠트리로 지지한 G1의 양팔을 팀이 <strong>스마트폰 세 대</strong>로 조작한 시험에도 이 수정을 적용했습니다.
 
 <strong>성과</strong> · 공저 논문을 KRoC 2027에 투고했습니다.
 
@@ -32,7 +32,7 @@
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md#한국어"><img src="https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg" align="left" width="32%" alt="대회 현장 · @sesepark"></a>
 
-로봇이 작은 부품을 찾아 집는 대회입니다. 부품별 검출기를 <strong>ROS 2 노드 하나</strong>로 통합하고 파지 계획에서 반복되던 3차원 계산을 줄였습니다. 검출 신뢰도가 낮았던 원인이 뒤바뀐 색상 채널이라는 것도 찾았습니다.
+로봇이 작은 부품을 찾아 집는 대회입니다. 부품별 검출기를 <strong>ROS 2 노드 하나</strong>로 통합하고 3차원 파지 코드에서 반복되던 계산을 줄였습니다. 검출 신뢰도가 낮았던 원인이 뒤바뀐 색상 채널이라는 것도 찾았습니다.
 
 <strong>코드</strong> · 팀 저장소에 공개돼 있습니다.
 

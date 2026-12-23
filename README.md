@@ -8,7 +8,7 @@ I work on getting learned motions to run on a real humanoid, the Unitree G1. My 
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp" align="left" width="32%" alt="SuperMimic on a physical G1"></a>
 
-One learned policy can follow many motions, but the hardest ones need a policy of their own. I built the state machine that takes the G1 from <strong>SONIC</strong>, a general tracker, into a motion-specific policy (<strong>SuperMimic</strong> or BeyondMimic) and back to walking. I also fine-tuned SuperMimic and ran a dance on a supported G1, using only the robot’s onboard computer.
+One learned policy can follow many motions, but the hardest ones need a policy of their own. I built the state machine that takes the G1 from <strong>SONIC</strong>, a general tracker, into a motion-specific policy (<strong>SuperMimic</strong> or BeyondMimic) and back to walking. I also fine-tuned SuperMimic and ran a dance on a gantry-supported G1, using only the robot’s onboard computer.
 
 <strong>Early result:</strong> in simulation with one training seed, a 57% smaller foot-placement error did not improve balance.
 
@@ -20,7 +20,7 @@ One learned policy can follow many motions, but the hardest ones need a policy o
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp" align="left" width="32%" alt="SONIC dual-arm prototype"></a>
 
-How far can everyday phones go in place of a motion-capture suit? In a one-arm prototype, I turned iPhone position into wrist targets. I also fixed a solver failure that left the arm stuck at its joint limits. That fix was active when our team controlled both arms of a supported G1 with <strong>three phones</strong>.
+How far can everyday phones go in place of a motion-capture suit? In a one-arm prototype, I turned iPhone position into wrist targets. I also fixed a solver failure that left the arm stuck at its joint limits. That fix was active when our team controlled both arms of a gantry-supported G1 with <strong>three phones</strong>.
 
 <strong>Output:</strong> co-authored paper submitted to KRoC 2027.
 
@@ -32,7 +32,7 @@ How far can everyday phones go in place of a motion-capture suit? In a one-arm p
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md"><img src="https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg" align="left" width="32%" alt="Competition floor · @sesepark"></a>
 
-The robot had to find and pick up small parts. I merged separate part detectors into <strong>one ROS 2 node</strong>, cut repeated 3D calculations in the grasp planner and traced low detection confidence to swapped color channels.
+The robot had to find and pick up small parts. I merged separate part detectors into <strong>one ROS 2 node</strong>, cut repeated calculations in the 3D grasp code and traced low detection confidence to swapped color channels.
 
 <strong>Code:</strong> public in the team repository.
 
