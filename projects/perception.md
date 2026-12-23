@@ -12,7 +12,7 @@ In the 2026 Humanoid Challenge, our robot had to find parts such as nuts, pipes 
 
 | Problem | What I did |
 | :--- | :--- |
-| Every part had its own detector program | Replaced them with one [configurable ROS 2 detector](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63). Nuts, pipes, bolt holes, buttons and other parts now differ only in their settings and model weights. |
+| Parts had separate detector programs | Replaced them with one [configurable ROS 2 detector](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63). In that version, nuts, pipes, bolt holes, buttons and other parts differed only in their settings and model weights. |
 | The 3D code repeated work that had not changed | Stored the depth projection with its camera frame, and moved steps repeated for every candidate so they run once. |
 | Detection fell behind the camera | Made the detector process the newest frame, drop frames that arrive while it is busy and skip debug drawing when nobody is viewing it. |
 | Labels flickered between similar parts | Specified a vote over the last **0.3 s**. A part is reported only if it appears in at least half of those frames, using the class with the highest mean confidence. |
@@ -45,7 +45,7 @@ To find a part in 3D, the code turns each depth reading into a 3D point and work
 
 | 문제 | 해결 |
 | :--- | :--- |
-| 부품마다 검출 프로그램이 따로 있었음 | 설정만 바꿔 쓰는 [ROS 2 검출 노드](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63) 하나로 통합했습니다. 너트, 파이프, 볼트 구멍, 버튼 등은 설정과 모델 가중치만 다릅니다. |
+| 검출 프로그램이 부품별로 나뉘어 있었음 | 설정만 바꿔 쓰는 [ROS 2 검출 노드](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63) 하나로 통합했습니다. 이 버전에서 너트, 파이프, 볼트 구멍, 버튼 등은 설정과 모델 가중치만 달랐습니다. |
 | 3차원 처리 코드가 달라지지 않은 값을 다시 계산 | 깊이 투영 결과를 카메라 프레임에 저장하고, 후보마다 반복하던 단계를 한 번만 실행하도록 옮겼습니다. |
 | 검출이 카메라 속도를 따라가지 못함 | 최신 프레임을 우선 처리하고, 추론 중에 들어온 프레임은 건너뛰게 했습니다. 보는 사람이 없으면 디버그 영상도 그리지 않습니다. |
 | 비슷한 부품 사이에서 분류가 계속 바뀜 | 최근 **0.3초**의 결과로 투표하는 방식을 설계했습니다. 절반 이상의 프레임에 나타난 부품만 내보내고, 평균 신뢰도가 가장 높은 클래스를 고릅니다. |

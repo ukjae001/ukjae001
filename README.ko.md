@@ -12,7 +12,7 @@
 
 <strong>초기 결과</strong> · 학습 시드 하나로 한 시뮬레이션에서 발 위치 오차를 57% 줄여도 균형은 나아지지 않았습니다.
 
-<sub><a href="https://github.com/ukjae001/g1_sim2real">G1 Sim2Real</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#한국어">실험과 맡은 역할</a></sub>
+<sub><a href="https://github.com/ukjae001/g1_sim2real">이전 Sim2Real 작업</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#한국어">실험과 맡은 역할</a></sub>
 
 <br clear="all">
 
