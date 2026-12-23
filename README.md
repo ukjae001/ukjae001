@@ -2,36 +2,40 @@
 
 Electrical and Computer Engineering · Seoul National University · [SHAPE](https://www.snu-shape.com/about) · [한국어](https://github.com/ukjae001/ukjae001/blob/main/README.ko.md)
 
-I work on **3D perception and robot learning**. At SHAPE, I turn wrist-camera images into 3D points for grasping and test learned motion policies on a physical Unitree G1.
+I train and deploy **humanoid motion policies** on the Unitree G1 and build **3D perception** systems for robotic grasping.
 
-| Selected projects | My contribution |
-| :--- | :--- |
-| **[Humanoid Challenge · Perception](https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md)** | Unified part-specific YOLO detectors in [one ROS 2 node](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444). Made the grasp planner reuse [RGB-D projections](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914) across candidates in the same frame. |
-| **[G1 Sim2Real](https://github.com/ukjae001/g1_sim2real)** | Set up the [Docker and MuJoCo workflow](https://github.com/ukjae001/g1_sim2real/commit/ad846354cbbec2f2785ce39f30f80efac75559cc) for testing learned policies. Implemented [policy switching](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md) for walking, whole-body motion and the return to walking. |
-| **[SO-101 Reinforcement Learning](https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md)** | Set up the robot arm lab and wrote the RL exercises. Students train a reaching policy with PPO and test it under domain randomization. |
+<table>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp" width="260" alt="SuperMimic on a physical G1"></a><br><sub>SuperMimic on a physical G1</sub></td>
+<td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md">Unitree G1 · Whole-body control</a></strong><br>
+I fine-tuned <strong>SuperMimic</strong> for a 29-DoF G1 and deployed it on the onboard Jetson for a live demo at the Humanoid AI Center opening. I built the state machine that switches from SONIC walking to SuperMimic or BeyondMimic and back.<br>
+<sub><a href="https://github.com/ukjae001/g1_sim2real">G1 Sim2Real</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md">Timing tests &amp; Python</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md"><img src="https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp" width="260" alt="SONIC dual-arm prototype"></a><br><sub>SONIC dual-arm prototype</sub></td>
+<td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md">G1 AirPods · Smartphone teleoperation</a></strong><br>
+I mapped iPhone motion to wrist targets with ARKit and limited joint speed near the arm’s range limits. In a separate trial, our team controlled both arms of a supported G1 with <strong>three phones</strong>.<br>
+<sub><a href="https://sesepark.github.io/smartphone-g1-teleop/">Trial replay</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#python">Wrist mapping</a> · <a href="https://github.com/sesepark/smartphone-g1-teleop">KRoC 2027 submission</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md"><img src="https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg" width="260" alt="Competition floor · @sesepark"></a><br><sub>Competition floor · @sesepark</sub></td>
+<td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md">Humanoid Challenge · RGB-D perception</a></strong><br>
+For a parts-sorting mission, I combined part-specific YOLO detectors into <strong>one ROS 2 node</strong>. I made the grasp planner reuse the wrist camera’s 3D projections across candidates in each frame.<br>
+<sub><a href="https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final">Perception code</a> · <a href="https://github.com/sesepark/ai-worker-humanoid-challenge">Team mission &amp; photos</a></sub></td>
+</tr>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md"><img src="https://raw.githubusercontent.com/shan1343/shape-so101-robot-learning-course/main/images/reach-8-goals.gif" width="260" alt="Course simulation · @shan1343"></a><br><sub>Course simulation · @shan1343</sub></td>
+<td width="67%"><strong><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">SO-101 · Teaching robot learning</a></strong><br>
+I set up the robot arm lab and wrote the <strong>reinforcement learning exercises</strong>. Students train a reaching policy with PPO, then change the simulated physics to test how well it generalizes.<br>
+<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md">Lab notes</a> · <a href="https://github.com/shan1343/shape-so101-robot-learning-course">SHAPE course &amp; demo</a></sub></td>
+</tr>
+</table>
 
-## On the robot
-
-| [SuperMimic · Whole-body tracking](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md) | [SONIC · Dual-arm teleoperation](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md) |
-| :---: | :---: |
-| ![A physical G1 stepping and turning while tracking a motion](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![A supported G1 following an operator’s arm movements](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp) |
-
-### Unitree G1 · From simulation to a live demonstration
-
-I fine-tuned **SuperMimic** for a 29-DoF G1, deployed it on the robot’s Jetson and demonstrated it at the Humanoid AI Center opening ceremony.
-
-- **Onboard inference.** I ran the motion planner on the GPU and the tracking policies on the CPU. In a preflight test with motor commands disabled, **all 2,199 control ticks met the 20 ms deadline**.
-- **Balance after landing.** In a MuJoCo comparison, the policy that placed the foot closer to its target also produced a larger torso angle error after landing. That led me to evaluate foot placement and balance recovery separately. [Experiment notes and Python example](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md)
-
-### G1 AirPods · Can three phones drive both arms?
-
-I mapped iPhone motion to a robot wrist target using ARKit. I also modified the inverse kinematics solver to control how fast the arm moves away from a joint limit. [Wrist mapping example](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#python)
-
-In a separate team experiment, we used **three smartphone IMUs**, IMUCoCo and SONIC to drive both arms of a gantry-supported G1. The final run lasted about **2 min 50 s**. [Replay the estimated poses and targets](https://sesepark.github.io/smartphone-g1-teleop/) · [Experiment logs](https://github.com/sesepark/smartphone-g1-teleop)
+## Research
 
 **[Hand-Held Smartphone Teleoperation of a G1 Humanoid Upper Body](https://github.com/sesepark/smartphone-g1-teleop/blob/main/paper/KRoC2027_handheld_smartphone_G1_teleoperation.pdf)**  
 Sanghyun An, **Jae Wook Kang**, Sehwan Park · Submitted to KRoC 2027
 
-## Research interests
+**G1 control loop.** I split planning and tracking across the Jetson GPU and CPU. With motor commands disabled, all **2,199 control cycles** met the **20 ms** deadline across three tests.
 
 How can a robot detect slip when its fingers block the camera’s view? I’m interested in combining RGB-D vision with tactile and thermal sensing for precise manipulation, and in stretchable electronics for sensing and displays.
