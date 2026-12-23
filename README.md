@@ -30,7 +30,7 @@ In a **three-phone trial**, our team used IMUCoCo pose estimates and SONIC to co
 
 | Project | My contribution |
 | :--- | :--- |
-| **[Humanoid Challenge · Perception](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/fcbca7b31a52884410d0d9b167d7ffa03786c6df)** | Unified part-specific YOLO detectors in [one ROS 2 node](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444). Cached [3D points and RGB projections](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914) from the wrist camera for reuse across grasp candidates in the same frame. |
+| **[Humanoid Challenge · Perception](https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final)** | Unified part-specific YOLO detectors in [one ROS 2 node](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444). Cached [3D points and RGB projections](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914) from the wrist camera for reuse across grasp candidates in the same frame. |
 | **[SO-101 Reinforcement Learning](https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md)** | Set up the robot arm learning environment and developed the RL lab materials. Students train a reaching policy with PPO and test it with domain randomization. |
 
 ## Research interests

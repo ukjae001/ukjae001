@@ -30,7 +30,7 @@ Isaac Lab에서 **SuperMimic** 정책을 추가 학습하고 29자유도 실물 
 
 | 프로젝트 | 직접 맡은 일 |
 | :--- | :--- |
-| **[Humanoid Challenge · Perception](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/fcbca7b31a52884410d0d9b167d7ffa03786c6df)** | 부품별 YOLO 검출기를 [ROS 2 공통 노드](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444)로 통합했습니다. 손목 카메라의 같은 프레임에서 여러 파지 후보를 평가할 때 [RGB-D 영상에서 얻은 3D 점과 투영 좌표](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914)를 재사용하도록 구현했습니다. |
+| **[Humanoid Challenge · Perception](https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final)** | 부품별 YOLO 검출기를 [ROS 2 공통 노드](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444)로 통합했습니다. 손목 카메라의 같은 프레임에서 여러 파지 후보를 평가할 때 [RGB-D 영상에서 얻은 3D 점과 투영 좌표](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914)를 재사용하도록 구현했습니다. |
 | **[SO-101 Reinforcement Learning](https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어)** | 로봇팔 교육에서 강화학습과 환경 설정을 담당했습니다. PPO로 목표 지점에 도달하는 과제와 도메인 랜덤화로 물리 조건을 바꿔 정책을 평가하는 실습 자료를 만들었습니다. |
 
 ## 관심 연구
