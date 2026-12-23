@@ -51,7 +51,7 @@ An 8 cm displacement along the phone frame’s x-axis becomes 4 cm along the rob
 
 ## 한국어
 
-[Python 예제 보기](#python)
+[프로필](../README.ko.md) · [Python 예제 보기](#python)
 
 스마트폰과 AirPods를 동작 입력 장치로 사용하는 방법을 팀에서 탐구했습니다. 저는 한쪽 팔을 조작하는 시제품에서 ARKit 위치 추정값을 손목 목표 좌표로 변환하고, 관절 한계에 도달한 팔이 속도를 제한하면서 복귀하도록 역기구학 코드를 개선했습니다.
 

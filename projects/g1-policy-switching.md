@@ -64,7 +64,7 @@ The second request is ignored. The completion event returns control to SONIC, wh
 
 ## 한국어
 
-[Python 예제 보기](#python)
+[프로필](../README.ko.md) · [Python 예제 보기](#python)
 
 29자유도 G1에 맞춰 SuperMimic을 추가 학습하고 SONIC 보행과 SuperMimic·BeyondMimic의 전신 동작 사이를 전환하는 유한 상태 기계(FSM)를 구현했습니다. **Supersonic**은 SuperMimic으로 추종한 안무입니다. 첫 자세를 준비한 뒤 안무에 진입하고 재생이 끝나면 SONIC으로 복귀합니다.
 
