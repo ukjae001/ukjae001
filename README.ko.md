@@ -6,7 +6,7 @@
 
 | SuperMimic · 전신 동작 추종 | SONIC · 양팔 원격조작 실험 |
 | :---: | :---: |
-| ![실물 G1의 전신 동작](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![사람의 양팔 움직임을 따라 하는 G1](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop.webp) |
+| ![실물 G1의 전신 동작](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![사람의 양팔 움직임을 따라 하는 G1](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp) |
 
 ## Unitree G1 · Isaac Lab 학습부터 실물 제어까지
 

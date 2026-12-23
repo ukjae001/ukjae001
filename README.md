@@ -6,7 +6,7 @@ I work on **humanoid control and robot perception**. At SHAPE, I train motion po
 
 | SuperMimic · Whole-body tracking | SONIC · Dual-arm teleoperation prototype |
 | :---: | :---: |
-| ![A physical G1 stepping and turning while tracking a motion](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![A supported G1 following an operator’s arm movements](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop.webp) |
+| ![A physical G1 stepping and turning while tracking a motion](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![A supported G1 following an operator’s arm movements](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop-masked.webp) |
 
 ## Unitree G1 · From Isaac Lab to onboard control
 
