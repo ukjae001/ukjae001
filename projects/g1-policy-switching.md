@@ -1,20 +1,42 @@
-# Unitree G1 · Switching motion policies
+# Unitree G1 · From a general motion tracker to whole-body dance
 
 [Profile](../README.md) · [한국어](#한국어)
 
 ![SuperMimic tracking on a physical Unitree G1](../assets/g1-supermimic.webp)
 
-### What I built
+A humanoid falls if it simply replays recorded joint angles. A **motion tracker** is a learned policy that follows a reference motion while keeping balance. A *general* tracker follows many motions with one policy. A *motion-specific* tracker is trained for one motion.
 
-I fine-tuned SuperMimic for the 29-DoF G1 and implemented a finite-state machine to switch between SONIC walking and whole-body motions tracked by SuperMimic or BeyondMimic. For the **Supersonic** dance, SuperMimic follows the choreography. The robot prepares for the first pose, enters the motion, then hands control back to SONIC.
+### Why use both?
 
-### What I tested
+Our team started with NVIDIA’s SONIC as the general tracker. In simulation it completed **55 of 58** clips selected from the BONES-SEED motion dataset with no extra training, but it could not jump. We kept SONIC for walking and everyday gestures, and trained separate policies for the harder motions.
+
+### My contribution
+
+- **Policy switching.** I implemented the state machine that moves from SONIC walking to a SuperMimic or BeyondMimic motion and back. The robot stops, prepares the first pose, plays the motion and returns to walking.
+- **Training and selection.** I fine-tuned SuperMimic for the 29-joint G1 and compared candidates for the **Supersonic** dance using video, joint error and body drift.
+- **Simulation timing.** I found why the robot fell only in simulation and restored the physics loop to 200 Hz.
+- **Evaluation.** After watching the real robot’s ankles give way as it lowered its body, I proposed scoring foot placement and balance recovery separately.
+
+SONIC, BeyondMimic and SuperMimic are existing methods. The onboard motion player was a team effort within SHAPE.
+
+### Does a more accurate step mean better balance?
+
+I expected that landing the foot closer to its target would help the robot recover. We trained two policies from the same starting weights, one with an added reward for foot placement and speed near touchdown, and compared them in MuJoCo.
+
+| Dance segment from 8.87 to 11.53 s | Without landing reward | With landing reward |
+| :--- | ---: | ---: |
+| Horizontal foot position error, weighted toward touchdown (RMSE) | 100.5 mm | **43.1 mm** |
+| Torso roll and pitch error, 300 ms after landing | **15.8°** | 18.0° |
+| Landings within 0.8 s that match no planned step (a proxy for corrective steps) | **1.3** | 2.0 |
+
+**The foot landed closer to its target, but balance did not improve.** I therefore did not select a policy on foot accuracy alone. The values average three starting directions from one training seed. The last two rows follow a single left-foot landing, so the result cannot settle the general question. An earlier pair of dance runs showed the same tension: mean joint error fell from 0.137 to 0.129 rad while the final horizontal drift grew from 2.06 to 3.17 m.
+
+### Timing and hardware
 
 | Question | Observation |
 | :--- | :--- |
 | Can inference fit within a 20 ms control cycle? | On the Jetson, the SONIC planner ran asynchronously on the GPU. The SONIC encoder, decoder and SuperMimic ran on the CPU in ONNX Runtime. A 100-run CPU check of the SuperMimic jumping-jack policy averaged **2.32 ms** per inference. Across three separate timing tests, **0 of 2,199 control ticks** missed the deadline. Motor commands were disabled. |
-| Does closer foot placement improve balance? | In MuJoCo I compared a baseline with a policy trained to emphasize foot placement and horizontal foot velocity near touchdown. In this comparison, foot placement improved but torso roll and pitch error after landing increased. I evaluated both to avoid selecting a policy on foot placement alone. |
-| What ran on hardware? | I deployed SuperMimic on the G1. In a dance trial, the system entered the motion from SONIC and returned to SONIC after playback. I also demonstrated whole-body tracking at the Humanoid AI Center opening ceremony. |
+| What ran on hardware? | On a supported G1, the system entered the Supersonic dance from SONIC, played it for about 40 s and returned to SONIC. The ankles were unstable while the body was low, which led to the landing study above. I also demonstrated whole-body tracking at the Humanoid AI Center opening ceremony. |
 
 ### Why did the robot fall only in simulation?
 
@@ -85,13 +107,39 @@ The second request is ignored. The completion event returns control to SONIC, wh
 
 [프로필](../README.ko.md) · [Python 예제 보기](#python)
 
-29자유도 G1에 맞춰 SuperMimic을 추가 학습하고 SONIC 보행과 SuperMimic·BeyondMimic의 전신 동작 사이를 전환하는 유한 상태 기계(FSM)를 구현했습니다. **Supersonic**은 SuperMimic으로 추종한 안무입니다. 첫 자세를 준비한 뒤 안무에 진입하고 재생이 끝나면 SONIC으로 복귀합니다.
+녹화한 관절 각도를 그대로 재생하면 휴머노이드는 넘어집니다. **모션 트래커**는 균형을 잡으면서 기준 동작을 따라가도록 학습한 정책입니다. *범용* 트래커는 정책 하나로 여러 동작을 따라가고, *동작 전용* 트래커는 한 동작에 맞춰 학습합니다.
+
+### 왜 두 가지를 함께 썼을까?
+
+팀에서는 NVIDIA의 SONIC을 범용 트래커로 사용했습니다. 시뮬레이션에서 BONES-SEED 데이터셋에서 고른 동작 **58개 중 55개**를 추가 학습 없이 수행했지만 점프는 하지 못했습니다. 그래서 보행과 일상적인 동작은 SONIC에 맡기고, 어려운 동작은 전용 정책을 따로 학습했습니다.
+
+### 내가 기여한 부분
+
+- **정책 전환** — SONIC 보행에서 SuperMimic·BeyondMimic 동작으로 넘어갔다가 다시 보행으로 돌아오는 유한 상태 기계(FSM)를 구현했습니다. 로봇이 멈춰 첫 자세를 준비하고, 동작을 마치면 보행으로 복귀합니다.
+- **학습과 후보 선정** — 29자유도 G1에 맞춰 SuperMimic을 추가 학습하고, **Supersonic** 안무 후보를 영상과 관절 오차, 몸체 이동 오차로 비교했습니다.
+- **시뮬레이션 시간 문제 해결** — 시뮬레이션에서만 넘어지는 원인을 찾아 물리 루프를 200 Hz로 되돌렸습니다.
+- **평가 방법 제안** — 실물 로봇이 몸을 낮출 때 발목이 무너지는 것을 보고, 발 위치의 정확도와 균형 회복을 따로 평가하자고 제안했습니다.
+
+SONIC, BeyondMimic, SuperMimic은 기존 연구입니다. 기체에서 실행하는 모션 플레이어는 SHAPE 팀이 함께 만들었습니다.
+
+### 발을 정확히 디디면 균형도 좋아질까?
+
+발이 목표에 가깝게 착지하면 자세도 빨리 회복할 것이라고 예상했습니다. 같은 가중치에서 출발해 한쪽에만 착지 전후의 발 위치와 속도에 대한 보상을 더해 학습하고 MuJoCo에서 비교했습니다.
+
+| 안무 8.87~11.53초 구간 | 착지 보상 없음 | 착지 보상 추가 |
+| :--- | ---: | ---: |
+| 착지 시점에 가중치를 둔 발의 수평 위치 오차 (RMSE) | 100.5 mm | **43.1 mm** |
+| 착지 300 ms 후 몸통 롤·피치 오차 | **15.8°** | 18.0° |
+| 이후 0.8초 동안 계획과 맞지 않은 추가 착지 (보정 스텝의 간접 지표) | **1.3회** | 2.0회 |
+
+**발은 목표에 더 가까워졌지만 균형은 나아지지 않았습니다.** 그래서 발 위치만으로 정책을 고르지 않았습니다. 학습 시드 하나로 세 방향에서 재생한 평균이고, 아래 두 지표는 같은 왼발 착지 한 번을 본 값입니다. 일반적인 결론을 내리기에는 부족합니다. 앞서 비교한 두 안무 학습에서도 관절 평균 오차는 0.137에서 0.129 rad로 줄었지만 종료 시 수평 위치 오차는 2.06에서 3.17 m로 커졌습니다.
+
+### 제어 주기와 실물 시험
 
 | 검증 질문 | 관찰 결과 |
 | :--- | :--- |
 | 제어 주기 20 ms를 지킬 수 있을까? | Jetson GPU에서 SONIC 플래너를 비동기로 실행하고 CPU에서 인코더·디코더와 SuperMimic을 실행했습니다. 점핑잭 정책의 CPU 추론 100회 평균은 **2.32 ms**였습니다. 별도의 세 가지 타이밍 시험에서 **2,199회 모두** 제어 주기를 지켰습니다. 모터 명령은 발행하지 않았습니다. |
-| 발을 정확히 디디면 균형도 좋아질까? | MuJoCo에서 기존 정책과 착지 전후 발 위치·수평 속도에 가중치를 준 정책을 비교했습니다. 후자는 발 위치 오차가 줄었지만 착지 후 몸통의 롤·피치 오차가 커졌습니다. 후보를 평가할 때 두 지표를 함께 살폈습니다. |
-| 실물 G1에서 확인한 동작은? | 실기 시험에서 SONIC 보행 모드에서 안무에 진입해 재생 후 SONIC으로 복귀하는 과정을 확인했습니다. 휴머노이드 AI 센터 개소식에서도 전신 동작을 시연했습니다. |
+| 실물 G1에서 확인한 동작은? | 지지 장치에 연결한 G1이 SONIC에서 Supersonic 안무로 진입해 약 40초 동안 재생한 뒤 SONIC으로 복귀했습니다. 몸을 낮춘 구간에서는 발목이 불안정했고, 이 관찰이 위의 착지 실험으로 이어졌습니다. 휴머노이드 AI 센터 개소식에서도 전신 동작을 시연했습니다. |
 
 ### 왜 시뮬레이션에서만 넘어졌을까?
 

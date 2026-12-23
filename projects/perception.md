@@ -6,11 +6,26 @@
 
 ![Competition floor, from the AI Worker team repository](https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg)
 
+In the 2026 Humanoid Challenge, our robot had to find parts such as nuts, pipes and bolts, then pick them up. The perception code turns camera images into a 3D position the arm can reach for.
+
+### My contribution
+
+| Problem | What I did |
+| :--- | :--- |
+| Every part had its own detector program | Replaced them with one configurable ROS 2 detector. Nuts, pipes, bolt holes, buttons and other parts now differ only in their settings and model weights. |
+| The planner repeated the same 3D calculation for each candidate | Stored the calculation with its camera frame so later candidates can reuse it. |
+| Detection fell behind the camera | Made the detector process the newest frame, drop frames that arrive while it is busy and skip debug drawing when nobody is viewing it. |
+| Labels flickered between similar parts | Specified a vote over the last **0.3 s**. A part is reported only if it appears in at least half of those frames, using the class with the highest mean confidence. |
+| Confidence was low on the live camera | Traced it to a red–blue channel swap before inference. On one test image, fixing the order raised nut confidence from **0.64 to 0.90** and bolt-hole confidence from **0.32 to 0.79**. |
+| Testing needed a camera | Added a tool that replays saved images as a ROS 2 camera stream. |
+
+The voting and color fixes entered the repository through a teammate’s commits ([voting](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/902ce0dabd87d69cb90e836e2c02549034c1d736), [color order](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/ff8d812e65d447e159174d87478c0dda7e0ddd13)). The original grasp planner was also a teammate’s work, and I optimized it. We did not run a controlled comparison of speed, 3D position error or grasp success, so I make no claim about those.
+
 ### What changes when the grasp candidate changes?
 
 Suppose the wrist camera sees two parts in one frame. Each part occupies different pixels, but the geometry relating those pixels to the depth image is the same. I changed the ROS 2 grasp planner so it can reuse that geometry when evaluating the next candidate.
 
-| Stage | What I implemented |
+| Stage | Implementation |
 | :--- | :--- |
 | Detect parts | Replaced separate detector implementations with a [configurable YOLO node](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63). Each part can use its own weights and class settings. |
 | Match depth to color | [Cached the 3D points and projected pixels](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914) on the RGB-D frame. The planner back-projects valid depth samples into 3D, transforms them into the color camera frame and projects them onto the RGB image. |
@@ -24,11 +39,26 @@ Suppose the wrist camera sees two parts in one frame. Each part occupies differe
 
 [프로필](../README.ko.md) · [팀 저장소](https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final)
 
+2026 휴머노이드 챌린지에서 로봇은 너트, 파이프, 볼트 같은 부품을 찾아 집어야 했습니다. 인식 코드는 카메라 영상에서 로봇팔이 다가갈 3차원 위치를 계산합니다.
+
+### 내가 기여한 부분
+
+| 문제 | 해결 |
+| :--- | :--- |
+| 부품마다 검출 프로그램이 따로 있었음 | 설정만 바꿔 쓰는 ROS 2 검출 노드 하나로 통합했습니다. 너트, 파이프, 볼트 구멍, 버튼 등은 설정과 모델 가중치만 다릅니다. |
+| 파지 후보마다 같은 3차원 계산을 반복 | 계산 결과를 카메라 프레임에 저장해 다음 후보가 재사용하도록 했습니다. |
+| 검출이 카메라 속도를 따라가지 못함 | 최신 프레임을 우선 처리하고, 추론 중에 들어온 프레임은 건너뛰게 했습니다. 보는 사람이 없으면 디버그 영상도 그리지 않습니다. |
+| 비슷한 부품 사이에서 분류가 계속 바뀜 | 최근 **0.3초**의 결과로 투표하는 방식을 설계했습니다. 절반 이상의 프레임에 나타난 부품만 내보내고, 평균 신뢰도가 가장 높은 클래스를 고릅니다. |
+| 실제 카메라에서 신뢰도가 낮음 | 추론 직전에 빨강과 파랑 채널이 뒤바뀐 것이 원인임을 찾았습니다. 같은 이미지에서 순서를 바로잡자 너트의 신뢰도는 **0.64에서 0.90**으로, 볼트 구멍은 **0.32에서 0.79**로 올랐습니다. |
+| 카메라가 있어야 시험할 수 있음 | 저장한 이미지를 ROS 2 카메라 영상처럼 재생하는 도구를 추가했습니다. |
+
+투표 기능과 색상 수정은 팀원의 커밋으로 저장소에 반영됐습니다([투표](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/902ce0dabd87d69cb90e836e2c02549034c1d736), [색상 순서](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/ff8d812e65d447e159174d87478c0dda7e0ddd13)). 파지 계획 노드의 원본도 팀원이 작성했고 저는 연산을 최적화했습니다. 처리 속도와 3차원 위치 오차, 파지 성공률은 같은 조건에서 비교하지 않아 개선 효과를 수치로 제시하지 않습니다.
+
 ### 한 화면에 부품이 두 개라면 어떤 계산을 공유할 수 있을까?
 
 손목 카메라에 부품이 두 개 잡히면 각 부품이 차지하는 픽셀은 다릅니다. 하지만 깊이 영상의 각 점이 컬러 영상의 어디에 대응하는지는 한 번만 계산해도 됩니다. 이 점을 이용해 ROS 2 파지 계획 노드에서 후보별로 반복하던 계산을 줄였습니다.
 
-| 단계 | 직접 구현한 내용 |
+| 단계 | 구현 |
 | :--- | :--- |
 | 부품 검출 | 부품별 검출 코드를 [공통 YOLO 노드](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/93a5fbc40f608f727eba7e6d777ad058b2665444/src/perception_part_detector/perception_part_detector/detector_node.py#L22-L63)로 통합했습니다. 가중치와 클래스는 부품별 설정에서 지정합니다. |
 | 깊이와 컬러 영상 정렬 | 유효한 깊이값을 3차원 점으로 복원하고 컬러 카메라 좌표계로 변환한 뒤 RGB 영상에 투영합니다. [3차원 점과 대응 픽셀](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914)을 해당 프레임에 저장하도록 했습니다. |
