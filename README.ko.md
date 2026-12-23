@@ -12,7 +12,7 @@
 
 <strong>초기 결과</strong> · 학습 시드 하나로 한 시뮬레이션에서 발 위치 오차를 57% 줄여도 균형은 나아지지 않았습니다.
 
-<sub><a href="https://github.com/ukjae001/g1_sim2real">이전 Sim2Real 작업</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#한국어">실험과 맡은 역할</a></sub>
+<sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#한국어">실험과 맡은 역할</a></sub>
 
 <br clear="all">
 
@@ -24,7 +24,7 @@
 
 <strong>성과</strong> · 공저 논문을 KRoC 2027에 투고했습니다.
 
-<sub><a href="https://sesepark.github.io/smartphone-g1-teleop/">실험 다시 보기</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#내가-기여한-부분">맡은 역할과 코드</a> · <a href="https://github.com/sesepark/smartphone-g1-teleop">KRoC 2027 투고</a></sub>
+<sub><a href="https://sesepark.github.io/smartphone-g1-teleop/">실험 다시 보기</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#내가-기여한-부분">맡은 역할</a> · <a href="https://github.com/sesepark/smartphone-g1-teleop">KRoC 2027 투고</a></sub>
 
 <br clear="all">
 
@@ -32,9 +32,9 @@
 
 <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md#한국어"><img src="https://raw.githubusercontent.com/sesepark/ai-worker-humanoid-challenge/main/docs/images/competition-floor.jpg" align="left" width="32%" alt="대회 현장 · @sesepark"></a>
 
-로봇이 작은 부품을 찾아 집는 대회입니다. 부품별 검출기를 <strong>ROS 2 노드 하나</strong>로 통합하고 3차원 파지 코드에서 반복되던 계산을 줄였습니다. 검출 신뢰도가 낮았던 원인이 뒤바뀐 색상 채널이라는 것도 찾았습니다.
+로봇이 작은 부품을 찾아 집는 대회입니다. 부품별 검출기를 <strong>ROS 2 노드 하나</strong>로 통합하고, 분류 결과가 계속 바뀌지 않도록 짧은 시간 동안 투표하는 방식을 설계했습니다. 검출 신뢰도가 낮았던 원인이 뒤바뀐 색상 채널이라는 것도 찾았습니다.
 
-<strong>코드</strong> · 팀 저장소에 공개돼 있습니다.
+<strong>성과</strong> · 세 가지 모두 팀이 공개한 최종 코드에 들어 있습니다.
 
 <sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/perception.md#내가-기여한-부분">맡은 역할</a> · <a href="https://github.com/hublemon/Humanoid-Challenge-Perception/tree/real-final">인식 코드</a> · <a href="https://github.com/sesepark/ai-worker-humanoid-challenge">팀 미션과 현장 사진</a> · 사진: @sesepark</sub>
 
@@ -46,7 +46,7 @@
 
 휴머노이드 로봇 동아리 SHAPE의 신입 부원을 위해 <strong>강화학습 교재</strong>를 작성했습니다. 학생들은 시뮬레이션에서 로봇팔을 학습시키고 정책을 내보낸 뒤, 실물에서 목표를 놓치는 이유를 찾아봅니다.
 
-<strong>자료</strong> · LeRobot 배포 코드 일부와 로봇 없이 실행할 수 있는 예제를 담았습니다.
+<strong>성과</strong> · 이후 학생들이 조별로, 내보낸 정책을 실물 로봇팔에서 실행했습니다.
 
 <sub><a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md#한국어">교육 과정</a> · <a href="https://github.com/ukjae001/ukjae001/blob/main/projects/so101/bridge.py">LeRobot 코드</a></sub>
 
@@ -59,6 +59,6 @@ Sanghyun An, **Jae Wook Kang**, Sehwan Park · 한국로봇종합학술대회(KR
 
 **발을 정확히 디디면 균형도 좋아질까?** 실물 G1이 안무 중 몸을 낮출 때 발목이 무너지는 것을 보고 세운 질문입니다. 발의 정확도와 균형 회복을 따로 평가하자고 제안했습니다. 팀에서 물리 시뮬레이터 MuJoCo로 시험한 결과, 정확한 착지에 보상을 준 정책은 발 위치 오차는 **100.5에서 43.1 mm**로 줄었지만, 착지 후 몸통 오차는 **15.8°에서 18.0°**로 커졌습니다. 학습 시드 하나의 결과라 결론을 내리기는 이르지만, [두 지표를 함께 봐야 하는 이유](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#발을-정확히-디디면-균형도-좋아질까)를 보여줍니다.
 
-**로봇 안에서 제때 계산할 수 있을까?** 로봇에 내장된 Jetson 컴퓨터의 GPU에 동작 계획을, CPU에 동작 추종을 배치했습니다. 모터 명령을 끄고 한 차례 30분 동안 연속으로 시험한 결과, **제어 주기 90,251회 중 1회**만 **20 ms** 마감을 놓쳤습니다. MuJoCo에서 로봇이 계속 넘어지던 문제는 물리 시간이 실제의 약 0.4배로 느려진 탓임을 확인하고 [지연 원인 네 가지를 고쳤습니다](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#왜-mujoco에서-계속-넘어졌을까).
+**로봇 안에서 제때 계산할 수 있을까?** 로봇에 내장된 Jetson 컴퓨터의 GPU에 동작 계획을, CPU에 동작 추종을 배치했습니다. 모터 명령을 끄고 한 차례 30분 동안 연속으로 시험한 결과, **제어 주기 90,251회 중 1회**만 **20 ms** 마감을 놓쳤습니다. MuJoCo에서 로봇이 계속 넘어질 때는 물리 시간이 실제의 약 0.4배로 느려진 것을 찾아 [지연을 고쳤습니다](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#왜-mujoco에서-계속-넘어졌을까).
 
 **앞으로 연구하고 싶은 것** — 로봇 손가락이 카메라 시야를 가릴 때 물체가 미끄러지기 시작하는 순간을 어떻게 감지할 수 있을까요? RGB-D 비전과 촉각·온도 센서를 결합한 정밀 조작, 센서와 디스플레이를 위한 신축성 전자소자에 관심이 있습니다.
