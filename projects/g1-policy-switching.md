@@ -36,12 +36,12 @@ My hypothesis was that landing the foot closer to its target would help the robo
 
 | Question | Observation |
 | :--- | :--- |
-| Can inference fit within a 20 ms control cycle? | On the Jetson, the SONIC planner ran asynchronously on the GPU. The SONIC encoder, decoder and SuperMimic ran on the CPU in ONNX Runtime. A 100-run CPU check of the SuperMimic jumping-jack policy averaged **2.32 ms** per inference. Across three separate timing tests, **0 of 2,199 control ticks** missed the deadline. Motor commands were disabled. |
+| Can inference fit within a 20 ms control cycle? | On the Jetson, the SONIC planner ran asynchronously on the GPU. The SONIC encoder, decoder and SuperMimic ran on the CPU in ONNX Runtime. A 100-run CPU check of the SuperMimic jumping-jack policy averaged **2.32 ms** per inference. Across three short timing tests, about 44 s in total, **0 of 2,199 control ticks** missed the deadline. These used prepared inputs with motor commands disabled, so they check computing time and not balance. |
 | What ran on hardware? | On a gantry-supported G1, the system entered the Supersonic dance from SONIC, played it for about 40 s and returned to SONIC. The ankles were unstable while the body was low, which led to the landing study above. I also demonstrated whole-body tracking at the Humanoid AI Center opening ceremony. |
 
 ### Why did the robot keep falling in MuJoCo?
 
-The C++ controller kept a 50 Hz real-time schedule while the MuJoCo physics clock slowed down or paused. The policy received states that no longer matched its timing, and the robot fell. I traced the delay to four causes and fixed each one.
+The C++ controller kept a 50 Hz real-time schedule while the MuJoCo physics clock slowed down or paused. The policy received states that no longer matched its timing, and the robot fell. The display problem alone slowed physics to about **0.4 times** real time. I traced the delay to four causes and fixed each one.
 
 | Cause | Fix | Before → after |
 | :--- | :--- | :--- |
@@ -50,12 +50,14 @@ The C++ controller kept a 50 Hz real-time schedule while the MuJoCo physics cloc
 | Sleep error accumulated | Schedule against absolute deadlines | 197 Hz → 200 Hz |
 | Python conversion of DDS messages was slow | Read and write the message bytes directly | 2.9 ms → 0.13 ms per step |
 
+*These are diagnostic measurements from one laptop, and our notes do not record how many times each was repeated. The 60 ms and 14 ms stalls were measured while window drawing was deliberately blocked. The changes passed four communication tests. The notes do not include a before-and-after count of falls in full sessions.*
+
 ### Running SONIC on the robot’s own computer
 
 The official SONIC deployment targets JetPack 6, but our G1 runs JetPack 5. Our team built a motion player on ONNX Runtime instead, with gamepad walking and four motions: wave, high five, dance and handshake.
 
-- **Planner on the GPU.** Mean inference time fell from 114.6 ms on the CPU to 48.3 ms. Missed 50 Hz deadlines went from 15 of 1,498 to 0 of 1,501. The tracker gained little from the GPU, so it stayed on the CPU.
-- **30-minute dry run.** **1 of 90,251** control ticks missed the deadline, with motor commands disabled.
+- **Planner on the GPU.** Mean inference time fell from 114.6 ms on the CPU to 48.3 ms. Missed 50 Hz deadlines went from 15 of 1,498 to 0 of 1,501, counted over about 30 s per setup. The tracker gained little from the GPU, so it stayed on the CPU.
+- **30-minute dry run.** This is our strongest timing evidence. In one continuous run that repeated the four motions 22 times, **1 of 90,251** control ticks missed the deadline. Motor commands were disabled.
 - **On hardware.** Standing, walking, the four motions and the emergency stop all ran on a gantry-supported G1. Long runs with the motors active remain untested.
 
 <a name="python"></a>
@@ -140,12 +142,12 @@ SONIC, BeyondMimic, SuperMimic은 기존 연구입니다. 모션 플레이어 �
 
 | 검증 질문 | 관찰 결과 |
 | :--- | :--- |
-| 제어 주기 20 ms를 지킬 수 있을까? | Jetson GPU에서 SONIC 플래너를 비동기로 실행하고 CPU에서 인코더·디코더와 SuperMimic을 실행했습니다. 점핑잭 정책의 CPU 추론 100회 평균은 **2.32 ms**였습니다. 별도의 세 가지 타이밍 시험에서 **2,199회 모두** 제어 주기를 지켰습니다. 모터 명령은 발행하지 않았습니다. |
+| 제어 주기 20 ms를 지킬 수 있을까? | Jetson GPU에서 SONIC 플래너를 비동기로 실행하고 CPU에서 인코더·디코더와 SuperMimic을 실행했습니다. 점핑잭 정책의 CPU 추론 100회 평균은 **2.32 ms**였습니다. 별도의 짧은 시험 세 가지(합계 약 44초)에서 **2,199회 모두** 제어 주기를 지켰습니다. 모터 명령을 끄고 준비된 입력으로 계산 시간만 확인한 시험이며, 균형을 검증한 것은 아닙니다. |
 | 실물 G1에서 확인한 동작은? | 갠트리로 지지한 G1이 SONIC에서 Supersonic 안무로 진입해 약 40초 동안 재생한 뒤 SONIC으로 복귀했습니다. 몸을 낮춘 구간에서는 발목이 불안정했고, 이 관찰이 위의 착지 실험으로 이어졌습니다. 휴머노이드 AI 센터 개소식에서도 전신 동작을 시연했습니다. |
 
 ### 왜 MuJoCo에서 계속 넘어졌을까?
 
-C++ 제어기는 실제 시간에 맞춰 50 Hz로 돌았지만 MuJoCo의 물리 시간은 느려지거나 멈췄습니다. 정책이 받는 상태와 시간 간격이 어긋나 로봇이 넘어졌습니다. 지연 원인 네 가지를 찾아 각각 고쳤습니다.
+C++ 제어기는 실제 시간에 맞춰 50 Hz로 돌았지만 MuJoCo의 물리 시간은 느려지거나 멈췄습니다. 정책이 받는 상태와 시간 간격이 어긋나 로봇이 넘어졌습니다. 화면 갱신 문제만으로도 물리 시간이 실제 시간의 약 **0.4배**로 느려졌습니다. 지연 원인 네 가지를 찾아 각각 고쳤습니다.
 
 | 원인 | 수정 | 전 → 후 |
 | :--- | :--- | :--- |
@@ -154,12 +156,14 @@ C++ 제어기는 실제 시간에 맞춰 50 Hz로 돌았지만 MuJoCo의 물리 
 | sleep 오차 누적 | 절대 마감 시각 기준으로 실행 | 197 Hz → 200 Hz |
 | Python의 DDS 메시지 변환 지연 | 메시지 바이트를 직접 읽고 쓰기 | 스텝당 2.9 ms → 0.13 ms |
 
+*노트북 한 대에서 원인을 찾으려고 잰 값이며, 항목별 반복 횟수는 기록에 남아 있지 않습니다. 정지 시간 60 ms와 14 ms는 창 그리기를 일부러 막은 상태에서 측정했습니다. 수정한 코드는 통신 시험 네 가지를 통과했습니다. 전체 실행에서 넘어진 횟수를 수정 전후로 비교한 값도 기록에 없습니다.*
+
 ### 기체 내 컴퓨터에서 SONIC 실행하기
 
 SONIC 공식 배포는 JetPack 6용이지만 팀의 G1은 JetPack 5를 씁니다. 그래서 팀에서 ONNX Runtime 기반 모션 플레이어를 만들었습니다. 게임패드로 걷고 손 흔들기, 하이파이브, 춤, 악수를 실행합니다.
 
-- **플래너는 GPU에서 실행** — 평균 추론 시간이 CPU 114.6 ms에서 48.3 ms로 줄었습니다. 50 Hz 마감을 놓친 횟수는 1,498회 중 15회에서 1,501회 중 0회가 됐습니다. 트래커는 GPU의 이득이 작아 CPU에 두었습니다.
-- **30분 연속 시험** — 모터 명령을 끈 상태에서 제어 주기 **90,251회 중 1회**만 마감을 놓쳤습니다.
+- **플래너는 GPU에서 실행** — 평균 추론 시간이 CPU 114.6 ms에서 48.3 ms로 줄었습니다. 설정별로 약 30초 동안 센 결과, 50 Hz 마감을 놓친 횟수는 1,498회 중 15회에서 1,501회 중 0회가 됐습니다. 트래커는 GPU의 이득이 작아 CPU에 두었습니다.
+- **30분 연속 시험** — 제어 주기에 관한 가장 강한 근거입니다. 모터 명령을 끄고 동작 네 가지를 22번 반복한 한 차례의 연속 시험에서 **90,251회 중 1회**만 마감을 놓쳤습니다.
 - **실물 시험** — 갠트리로 지지한 G1에서 서기, 걷기, 동작 네 가지, 비상 정지를 확인했습니다. 모터를 켠 장시간 시험은 아직 하지 않았습니다.
 
 ### Python 예제 설명
