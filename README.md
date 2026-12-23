@@ -1,27 +1,38 @@
 # 강재욱 · Jae Wook Kang
 
-[SHAPE](https://www.snu-shape.com/about) · Seoul National University &nbsp; / &nbsp; [한국어](https://github.com/ukjae001/ukjae001/blob/main/README.ko.md)
+Electrical and Computer Engineering · Seoul National University · [SHAPE](https://www.snu-shape.com/about) · [한국어](https://github.com/ukjae001/ukjae001/blob/main/README.ko.md)
 
-I work on **RGB-D perception and robot control**. I use wrist cameras to locate parts for grasping and test how learned motions transfer from simulation to physical robots.
+I work on **humanoid control and robot perception**. At SHAPE, I train motion policies, run them on the Unitree G1’s onboard computer, and build tools to control the robot with everyday devices.
 
-## Selected projects
+| SuperMimic · Whole-body tracking | SONIC · Dual-arm teleoperation prototype |
+| :---: | :---: |
+| ![A physical G1 stepping and turning while tracking a motion](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-supermimic.webp) | ![A supported G1 following an operator’s arm movements](https://raw.githubusercontent.com/ukjae001/ukjae001/main/assets/g1-teleop.webp) |
+
+## Unitree G1 · From Isaac Lab to onboard control
+
+I fine-tuned **SuperMimic** in Isaac Lab, deployed it on a physical 29-DoF G1, and gave a short demonstration at the Humanoid AI Center opening ceremony.
+
+- **Policy switching.** I built a finite-state machine to switch between SONIC, BeyondMimic, SuperMimic, and SuperSONIC.
+- **Wireless operation.** I ran inference on the G1’s Jetson using ONNX Runtime. The kinematic planner ran on the GPU while the CPU handled the SONIC encoder and decoder and the SuperMimic policy.
+- **Timing.** SuperMimic inference averaged **2.32 ms** on the Jetson. In a separate concurrent inference check before motor activation, all **2,199 cycles** met the 20 ms deadline.
+
+[MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real) · [C++ sequence controller](https://github.com/ukjae001/controller)
+
+## G1 Airpots · Smartphone and AirPods motion capture
+
+How much of a person’s arm motion can we reconstruct from a few inertial sensors? Our team explored phone and AirPods inputs. I mapped phone motion to wrist targets and improved the inverse kinematics solver so the arm could move away from joint limits at a controlled speed.
+
+In a **three-phone trial**, our team used IMUCoCo pose estimates and SONIC to control both arms of a supported G1 in real time. Continuous tracking lasted about **2 minutes 50 seconds**. We’re working on elbow ambiguity and tracking interruptions during gaps in the input stream.
+
+**Manuscript submitted to KRoC 2027.**
+
+## Perception and robotics education
 
 | Project | My contribution |
 | :--- | :--- |
 | **[Humanoid Challenge · Perception](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/fcbca7b31a52884410d0d9b167d7ffa03786c6df)** | Unified part-specific YOLO detectors in [one ROS 2 node](https://github.com/hublemon/Humanoid-Challenge-Perception/commit/93a5fbc40f608f727eba7e6d777ad058b2665444). Cached [3D points and RGB projections](https://github.com/hublemon/Humanoid-Challenge-Perception/blob/fcbca7b31a52884410d0d9b167d7ffa03786c6df/src/perception_2d_to_pcd_wrist/perception_2d_to_pcd_wrist/wrist_task_grasp_planner_node.py#L849-L914) from the wrist camera for reuse across grasp candidates in the same frame. |
-| **[G1 Sim2Real](https://github.com/ukjae001/g1_sim2real)** | Set up the [Docker and MuJoCo workflow](https://github.com/ukjae001/g1_sim2real/commit/ad846354cbbec2f2785ce39f30f80efac75559cc) for deploying reinforcement learning policies with ONNX Runtime on a 29-DoF humanoid. I also tested walking-to-motion transitions on a supported Unitree G1 using SONIC. |
 | **[SO-101 Reinforcement Learning](https://github.com/ukjae001/ukjae001/blob/main/projects/so101.md)** | Set up the robot arm learning environment and developed the RL lab materials. Students train a reaching policy with PPO and test it with domain randomization. |
-
-## Motion tracking on the Unitree G1
-
-**SONIC · SuperMimic**  
-During a supported hardware trial, I saw the robot lose balance as it lowered its body. I proposed checking foot placement and recovery separately. In MuJoCo, one policy placed the foot more accurately but showed a larger torso orientation error after landing.
-
-**G1 Airpots · Smartphone & AirPods motion capture**  
-I worked on mapping phone motion to a wrist target and helping the arm recover from joint limits. In a team trial with a single iPhone, we saw gaps in wireless delivery even when the phone sampled regularly.
 
 ## Research interests
 
-How can a robot tell that a grasp is secure after the fingers reach the target? I’m interested in combining vision with tactile and thermal sensing to study contact and grasp stability.
-
-[**G1 Sequence Controller**](https://github.com/ukjae001/controller) &nbsp; · &nbsp; C++ state transitions and YAML motion sequences
+How can a robot tell when an object starts to slip if its fingers block the camera’s view? I’m interested in combining RGB-D vision with tactile and thermal sensing for precise manipulation, and in stretchable electronics for sensing and displays.
