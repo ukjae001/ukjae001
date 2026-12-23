@@ -16,7 +16,7 @@ I fine-tuned **SuperMimic** in Isaac Lab, deployed it on a physical 29-DoF G1, a
 - **Wireless operation.** I ran inference on the G1’s Jetson using ONNX Runtime. The kinematic planner ran on the GPU while the CPU handled the SONIC encoder and decoder and the SuperMimic policy.
 - **Timing.** SuperMimic inference averaged **2.32 ms** on the Jetson. In a separate concurrent inference check before motor activation, all **2,199 cycles** met the 20 ms deadline.
 
-[MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real)
+[Policy switching and Python example](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md) · [MuJoCo & Docker setup](https://github.com/ukjae001/g1_sim2real)
 
 ## G1 AirPods · Smartphone and AirPods motion capture
 
@@ -26,7 +26,7 @@ In a **three-phone trial**, our team used IMUCoCo pose estimates and SONIC to co
 
 **Manuscript submitted to KRoC 2027.**
 
-[Team paper and experiment logs](https://github.com/sesepark/smartphone-g1-teleop) · [Trial replay](https://sesepark.github.io/smartphone-g1-teleop/)
+[Wrist mapping and Python example](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md) · [Team paper and experiment logs](https://github.com/sesepark/smartphone-g1-teleop) · [Trial replay](https://sesepark.github.io/smartphone-g1-teleop/)
 
 ## Perception and robotics education
 

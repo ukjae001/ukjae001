@@ -16,7 +16,7 @@ Isaac Lab에서 **SuperMimic** 정책을 추가 학습하고 29자유도 실물 
 - **무선 운용** — G1 내부의 Jetson에서 ONNX Runtime으로 추론하도록 구성했습니다. GPU에는 기구학적 동작 계획을, CPU에는 SONIC 인코더·디코더와 SuperMimic 정책 추론을 배치했습니다.
 - **실행 시간** — Jetson에서 SuperMimic의 평균 추론 시간은 **2.32 ms**였습니다. 모터를 구동하기 전 별도로 진행한 동시 추론 시험에서는 **2,199회 모두** 20 ms 안에 계산을 마쳤습니다.
 
-[MuJoCo·Docker 실행 환경](https://github.com/ukjae001/g1_sim2real)
+[정책 전환 설계와 Python 예제](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-policy-switching.md#한국어) · [MuJoCo·Docker 실행 환경](https://github.com/ukjae001/g1_sim2real)
 
 ## G1 AirPods · 스마트폰과 AirPods를 활용한 모션 캡처
 
@@ -26,7 +26,7 @@ Isaac Lab에서 **SuperMimic** 정책을 추가 학습하고 29자유도 실물 
 
 **KRoC 2027 논문 투고 완료**
 
-[팀 논문 및 실험 로그](https://github.com/sesepark/smartphone-g1-teleop) · [실험 리플레이](https://sesepark.github.io/smartphone-g1-teleop/)
+[손목 목표 변환과 Python 예제](https://github.com/ukjae001/ukjae001/blob/main/projects/g1-arm-teleoperation.md#한국어) · [팀 논문 및 실험 로그](https://github.com/sesepark/smartphone-g1-teleop) · [실험 리플레이](https://sesepark.github.io/smartphone-g1-teleop/)
 
 ## 로봇 인식과 교육
 
